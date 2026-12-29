@@ -61,7 +61,11 @@ FYP-Ethan/
 │   └── tb_rv_asconfhe.v           # Self-checking Verilog-2001 testbench (Solinas-31 & full RoCC BIST)
 ├── constraints/
 │   └── artix7_constraints.xdc     # 100 MHz clock & pin constraints for Digilent Arty A7 / Nexys A7
+├── sim_golden/
+│   ├── riscv_fhe_sim.cpp          # Bit-exact C++17 RTL golden model + E2E encrypted MO-PBS & SP 800-232 CBS verifier
+│   └── vectors/kat.txt            # Official NIST SP 800-232 Ascon-AEAD128 Known-Answer Test vectors
 ├── scripts/
+│   ├── run_golden_e2e.ps1         # Compile & run C++17 E2E encryption -> transciphering -> decryption check
 │   ├── vivado_artix7_flow.tcl     # One-click Vivado batch simulation, synthesis, P&R, PPA & bitstream flow
 │   ├── run_xsim.ps1               # PowerShell helper for standalone Vivado xsim behavioral simulation
 │   └── run_vivado_flow.ps1        # PowerShell helper for full batch Vivado bitstream generation
@@ -78,7 +82,20 @@ FYP-Ethan/
 
 ## Quick Start
 
-### 1. Run Behavioral Simulation (`xsim`)
+### 0. Run Bit-Exact C++17 End-to-End Encryption → Transciphering → Decryption Verification
+
+Compiles `sim_golden/riscv_fhe_sim.cpp` with `g++ -std=c++17 -O3` and verifies:
+- `2,000,256` bit-exact 4-prime Solinas-31 modular multiplications (`0` errors);
+- `N = 4096` exact integer 2/3/4-prime RNS-NTT convolutions (`0.0 ULP` vs. IEEE-754 `fp64` drift);
+- `1,000,000` hardware `Xoshiro128++` stochastic modulus-switching samples;
+- **End-to-End Encrypted 12-Round MO-PBS-416** (`12/12` rounds, `0/3,840` decrypted bit errors);
+- **End-to-End Encrypted NIST SP 800-232 Ascon-AEAD128 (`KAT 35` & `KAT 579`)** via 3-Selector Direct-Extract CBS, printing exact restored plaintext hex bytes for valid tags and all-zero enforcement for forged tags.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run_golden_e2e.ps1
+```
+
+### 1. Run Behavioral RTL Simulation (`xsim`)
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/run_xsim.ps1

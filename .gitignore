@@ -19,8 +19,10 @@ xsim.dir/
 *.sim/
 *.srcs/
 
-# OS / Editor files
+# OS / Editor / Compiled binary files
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+*.exe
+*.out
