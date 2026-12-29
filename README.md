@@ -1,4 +1,4 @@
-# RV-AsconFHE: Pure Verilog-2001 RISC-V Artix-7 FPGA Accelerator for Homomorphic Ascon-AEAD128
+# RV-AsconFHE: RISC-V Artix-7 FPGA Accelerator for Homomorphic Ascon-AEAD128
 
 **Author:** Yantong Guo (Ethan Guo)  
 **Supervisor:** Prof. Ray C. C. Cheung  
