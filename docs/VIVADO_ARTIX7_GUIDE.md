@@ -6,17 +6,20 @@
 
 ## 一、纯 Verilog-2001 文件清单与模块映射
 
-| 文件名 | 作用与对应 FYP 创新点 |
+| 路径 | 作用与对应 FYP 创新点 |
 |---|---|
-| `solinas31_reconfig_mul.v` | **核心共享算术阵列**：含 `solinas31_mod_add`、`solinas31_mod_sub`、5 级流水线可重构超稀疏 Solinas-31 模乘器（$P_m = 2^{31}-2^{s_m}+1, s_m \in \{17,19,24,25\}$，无约减乘法器，Artix-7 每个蝶形仅占 4 个 `DSP48E1`）及统一 CT/GS 正逆 NTT 蝶形 `solinas31_unified_butterfly`。 |
-| `stochastic_ms_prng.v` | **硬件在线随机模切换单元**：内嵌 128-bit `xoshiro128pp_prng` 与 `stochastic_ms_unit`，单周期/系数在线完成无偏随机舍入（0 额外周期开销，省去软件 17.16 MiB 随机流）。 |
-| `mo_pbs_extractor.v` | **Track 1（MO-PBS）与直接扩散单元**：单遍流式双步长抽取器 `mo_pbs_sample_extractor`（同时抽取 $h=0,1$，支撑 `640 → 416 BR/轮`）与 3 项直接抽取 LWE 扩散单元 `direct_extract_diffusion_alu`。 |
-| `cbs_automorph_unit.v` | **Track 2（3-Selector CBS）单元**：零乘法移位加 12 级 `HomTrace` 自同构置换器 `cbs_automorph_perm`（$X \to X^{(N/2^{i-1})+1}$）与第 1 层 body 行旁路复用器 `cbs_row_reuse_tap`。 |
-| `rocc_ascon_fhe_top.v` | **RISC-V RoCC 协处理器顶层**（`custom-0`, Opcode `0x0B`，支持全部 10 条 `fhe.*` 指令、片上 `BRAM36` 累加器、并行 `NUM_BF` 蝶形通道与 128-bit AXI/DMA 流接口）。 |
-| `artix7_board_top.v` | **Artix-7 一键上板自检顶层（BIST + LED + UART 串口汇报）**：内置 8 条 RoCC 指令硬件自检序列，上电自动运行 MO-PBS 与 3-Selector CBS 全通路测试，驱动 4 颗 LED 并通过 `115200 8N1` USB-UART 向电脑串口打印 `PASS:<周期数十六进制>`。 |
-| `tb_rv_asconfhe.v` | **Vivado `xsim` 自校验仿真 Testbench**：逐拍比对 4 个 Solinas 素数的模乘精确性并验证 `artix7_board_top` 全流程 BIST 通过。 |
-| `artix7_constraints.xdc` | **Artix-7 物理引脚与 `100 MHz` 时钟约束**：默认启用 Digilent **Arty A7-35T / 100T** 引脚，文件内已附 **Nexys A7-100T** 注释引脚，取消注释即可切换。 |
-| `vivado_artix7_flow.tcl` | **一键批处理脚本**：自动建工程 → 跑 `xsim` 仿真 → 综合 → 布局布线 → 导出论文所需的 **真实 LUT / DSP48E1 / BRAM36 / Fmax / Power 报告** → 生成 `.bit` 比特流。 |
+| `rtl/solinas31_reconfig_mul.v` | **核心共享算术阵列**：含 `solinas31_mod_add`、`solinas31_mod_sub`、5 级流水线可重构超稀疏 Solinas-31 模乘器（$P_m = 2^{31}-2^{s_m}+1, s_m \in \{17,19,24,25\}$，无约减乘法器，Artix-7 每个蝶形仅占 4 个 `DSP48E1`）及统一 CT/GS 正逆 NTT 蝶形 `solinas31_unified_butterfly`。 |
+| `rtl/stochastic_ms_prng.v` | **硬件在线随机模切换单元**：内嵌 128-bit `xoshiro128pp_prng` 与 `stochastic_ms_unit`，单周期/系数在线完成无偏随机舍入（0 额外周期开销，省去软件 17.16 MiB 随机流）。 |
+| `rtl/mo_pbs_extractor.v` | **Track 1（MO-PBS）与直接扩散单元**：单遍流式双步长抽取器 `mo_pbs_sample_extractor`（同时抽取 $h=0,1$，支撑 `640 → 416 BR/轮`）与 3 项直接抽取 LWE 扩散单元 `direct_extract_diffusion_alu`。 |
+| `rtl/cbs_automorph_unit.v` | **Track 2（3-Selector CBS）单元**：零乘法移位加 12 级 `HomTrace` 自同构置换器 `cbs_automorph_perm`（$X \to X^{(N/2^{i-1})+1}$）与第 1 层 body 行旁路复用器 `cbs_row_reuse_tap`。 |
+| `rtl/rocc_ascon_fhe_top.v` | **RISC-V RoCC 协处理器顶层**（`custom-0`, Opcode `0x0B`，支持全部 10 条 `fhe.*` 指令、片上 `BRAM36` 累加器、并行 `NUM_BF` 蝶形通道与 128-bit AXI/DMA 流接口）。 |
+| `rtl/artix7_board_top.v` | **Artix-7 一键上板自检顶层（BIST + LED + UART 串口汇报）**：内置 8 条 RoCC 指令硬件自检序列，上电自动运行 MO-PBS 与 3-Selector CBS 全通路测试，驱动 4 颗 LED 并通过 `115200 8N1` USB-UART 向电脑串口打印 `PASS:<周期数十六进制>`。 |
+| `tb/tb_rv_asconfhe.v` | **Vivado `xsim` 自校验仿真 Testbench**：逐拍比对 4 个 Solinas 素数的模乘精确性并验证 `artix7_board_top` 全流程 BIST 通过。 |
+| `constraints/artix7_constraints.xdc` | **Artix-7 物理引脚与 `100 MHz` 时钟约束**：默认启用 Digilent **Arty A7-35T / 100T** 引脚，文件内已附 **Nexys A7-100T** 注释引脚，取消注释即可切换。 |
+| `sim_golden/riscv_fhe_sim.cpp` | **C++17 位精确黄金模型与 NIST SP 800-232 端到端验证器**：校验 2,000,256 次 Solinas-31 模乘、$N=4096$ RNS-NTT 零漂移卷积，以及 12 轮 MO-PBS-416 和官方 `KAT 35 / KAT 579`（`sim_golden/vectors/kat.txt`）加密 $\rightarrow$ 同态转密 $\rightarrow$ 解密还原与篡改标签全零保护。 |
+| `scripts/run_golden_e2e.ps1` | **一键编译运行 C++17 端到端加密-转密-解密还原校验脚本**。 |
+| `scripts/run_xsim.ps1` | **一键运行 Vivado `xsim` 纯 Verilog-2001 行为级仿真脚本**。 |
+| `scripts/vivado_artix7_flow.tcl` | **一键 Vivado 批处理脚本**（也可通过 `scripts/run_vivado_flow.ps1` 调用）：自动建工程 → 跑 `xsim` 仿真 → 综合 → 布局布线 → 导出 **LUT / DSP48E1 / BRAM36 / Fmax / Power 报告** → 生成 `.bit` 比特流。 |
 
 ---
 
@@ -32,13 +35,20 @@
 
 ---
 
-## 三、方法 A：一行命令全自动仿真 + 综合出报告 + 生成 `.bit`（推荐先跑）
+## 三、方法 A：命令行一键端到端验证 + 仿真 + 综合生成 `.bit`（推荐先跑）
 
-打开 **Vivado Tcl Shell**（或在装有 Vivado 的终端中），进入 `verilog_artix7` 目录执行：
+在克隆下来的仓库根目录下打开 **PowerShell**（或 **Vivado Tcl Shell**），依次执行：
 
 ```powershell
-cd D:\Competition\code\bpr24-ascon\experiments\riscv-ascon-fhe\verilog_artix7
-vivado -mode batch -source vivado_artix7_flow.tcl
+# 1. 运行 C++17 位精确黄金模型 & NIST SP 800-232 端到端加密 -> 同态转密 -> 解密还原校验（约 3 秒）
+powershell -ExecutionPolicy Bypass -File scripts/run_golden_e2e.ps1
+
+# 2. 单独运行 Vivado xsim 纯 Verilog-2001 行为级仿真（约 10 秒）
+powershell -ExecutionPolicy Bypass -File scripts/run_xsim.ps1
+
+# 3. 全流程综合 + 布局布线 + 导出 PPA 报告 + 生成 Artix-7 比特流 .bit（约 3~4 分钟）
+powershell -ExecutionPolicy Bypass -File scripts/run_vivado_flow.ps1
+# （或在 Vivado Tcl Shell 中直接执行：vivado -mode batch -source scripts/vivado_artix7_flow.tcl）
 ```
 
 运行完成后，`vivado_out/` 目录下会自动生成你可以直接写进 FYP 论文和发给 Prof. Ray 的 **4 份官方实测文件**：
@@ -53,11 +63,11 @@ vivado -mode batch -source vivado_artix7_flow.tcl
 
 1. **新建工程**：
    - 打开 Vivado → 点击 **Create Project** → 命名 `rv_asconfhe_artix7` → 选择 **RTL Project**（不勾选 *Do not specify sources*）。
-   - **Add Sources**：点击 `Add Files`，选中以下 **6 个 `.v` 设计文件**：
-     `solinas31_reconfig_mul.v`、`stochastic_ms_prng.v`、`mo_pbs_extractor.v`、`cbs_automorph_unit.v`、`rocc_ascon_fhe_top.v`、`artix7_board_top.v`。
-   - **Add Constraints**：点击 `Add Files`，选中 `artix7_constraints.xdc`。
+   - **Add Sources**：点击 `Add Files`，进入仓库 `rtl/` 目录选中以下 **6 个 `.v` 设计文件**：
+     `rtl/solinas31_reconfig_mul.v`、`rtl/stochastic_ms_prng.v`、`rtl/mo_pbs_extractor.v`、`rtl/cbs_automorph_unit.v`、`rtl/rocc_ascon_fhe_top.v`、`rtl/artix7_board_top.v`。
+   - **Add Constraints**：点击 `Add Files`，选中 `constraints/artix7_constraints.xdc`。
    - **Default Part**：搜索并选择你的 Artix-7 型号（例如 `xc7a100tcsg324-1`），点击 **Finish**。
-   - 在 `Sources` 面板点击 `+` → `Add or create simulation sources` → 添加 `tb_rv_asconfhe.v`。
+   - 在 `Sources` 面板点击 `+` → `Add or create simulation sources` → 添加 `tb/tb_rv_asconfhe.v`。
 
 2. **运行 RTL 行为级仿真（验证波形）**：
    - 左侧导航栏点击 **SIMULATION → Run Simulation → Run Behavioral Simulation**。
