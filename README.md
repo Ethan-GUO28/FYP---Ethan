@@ -95,12 +95,12 @@ Compiles `sim_golden/riscv_fhe_sim.cpp` with `g++ -std=c++17 -O3` and verifies:
 powershell -ExecutionPolicy Bypass -File scripts/run_golden_e2e.ps1
 ```
 
-Expected verification output excerpt:
+Expected console output (excerpt):
 ```text
 [RTL-1] solinas31_reconfig_mul : 2000256 vectors (P0..P3) -> 0 errors (PASS)
-[RTL-2] N=4096 RNS-NTT Exact   : 2-prime(q32)=0 err | 3-prime(q64-CBS)=0 err | 4-prime(q64-Pay)=0 err
+[RTL-2] N=4096 RNS-NTT Exact   : 2-prime(q32)=0 err | 3-prime(q64-CBS)=0 err | 4-prime(q64-Pay)=0 err (0.0 phase error vs f64 8.70e-11)
 [E2E-1] Encrypted MO-PBS-416   : 12/12 rounds passed, 0/3840 bit errors (PASS)
-[E2E-2] Encrypted 3-Sel CBS    : KAT35(valid=1, tamper_zero=1) | KAT579(valid=1, tamper_zero=1)
+[E2E-2] Encrypted 3-Sel CBS    : KAT35(valid=1, tamper_zero=1) | KAT579(valid=1, tamper_zero=1) [160 rounds, 10748 CBS cols]
         -> KAT 35  Expected PT : 0x20 | FHE Transciphered & Decrypted: 0x20 (EXACT MATCH!)
         -> KAT 579 Expected PT : 0x202122232425262728292A2B2C2D2E2F30
         -> KAT 579 FHE Restored: 0x202122232425262728292A2B2C2D2E2F30 (EXACT MATCH!)
