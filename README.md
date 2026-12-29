@@ -95,13 +95,17 @@ Compiles `sim_golden/riscv_fhe_sim.cpp` with `g++ -std=c++17 -O3` and verifies:
 powershell -ExecutionPolicy Bypass -File scripts/run_golden_e2e.ps1
 ```
 
-Expected console output (excerpt):
+Verified console output (`g++ -std=c++17 -O3`, Windows x64):
 ```text
 [RTL-1] solinas31_reconfig_mul : 2000256 vectors (P0..P3) -> 0 errors (PASS)
 [RTL-2] N=4096 RNS-NTT Exact   : 2-prime(q32)=0 err | 3-prime(q64-CBS)=0 err | 4-prime(q64-Pay)=0 err (0.0 phase error vs f64 8.70e-11)
+[RTL-3] stochastic_ms_unit     : 1000000 samples -> mean=-5.39e-08 (ideal 0), max|rho|=1.22e-04 (< 1/8192 = 1.22e-4)
+[RTL-4] mo_pbs_sample_extractor: N=4096 Dual-Stride (h=0,1) -> 0 errors (PASS)
+[RTL-5] cbs_automorph_perm     : 12-stage HomTrace N=4096 -> 0 errors (all 4095 non-const coeffs cancelled!)
 [E2E-1] Encrypted MO-PBS-416   : 12/12 rounds passed, 0/3840 bit errors (PASS)
 [E2E-2] Encrypted 3-Sel CBS    : KAT35(valid=1, tamper_zero=1) | KAT579(valid=1, tamper_zero=1) [160 rounds, 10748 CBS cols]
         -> KAT 35  Expected PT : 0x20 | FHE Transciphered & Decrypted: 0x20 (EXACT MATCH!)
+        -> KAT 579 Wireless CT : 0xBF77C71B3DE9F1C5B372EF273A08E89BE9 + Tag(0xD507D7B3C2AEE979...)
         -> KAT 579 Expected PT : 0x202122232425262728292A2B2C2D2E2F30
         -> KAT 579 FHE Restored: 0x202122232425262728292A2B2C2D2E2F30 (EXACT MATCH!)
         -> KAT 579 Forged Tag  : 0x0000000000000000000000000000000000 (ALL-ZERO ENFORCED!)
@@ -113,9 +117,9 @@ Expected console output (excerpt):
 powershell -ExecutionPolicy Bypass -File scripts/run_xsim.ps1
 ```
 
-Expected console output:
+Verified Vivado `xsim` console output (`Vivado v2017.4`, Windows x64):
 ```text
-[PASS] Artix-7 RoCC BIST completed! LED=010x (led[2]=PASS)
+[PASS] Artix-7 RoCC BIST completed! LED=0100 (led[2]=PASS)
 === ALL VERILOG-2001 ARTIX-7 TESTS PASSED (0 ERRORS) ===
 ```
 
