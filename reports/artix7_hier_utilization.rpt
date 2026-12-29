@@ -1,0 +1,95 @@
+Copyright 1986-2017 Xilinx, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2017.4 (win64) Build 2086221 Fri Dec 15 20:55:39 MST 2017
+| Date         : Thu Dec 24 20:46:30 2026
+| Host         : Tong running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file D:/Competition/code/bpr24-ascon/experiments/riscv-ascon-fhe/verilog_artix7/vivado_out/artix7_hier_utilization.rpt
+| Design       : artix7_board_top
+| Device       : 7a100tcsg324-1
+| Design State : Routed
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------+-------------------------------+------------+------------+---------+------+------+--------+--------+--------------+
+|          Instance          |             Module            | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP48 Blocks |
++----------------------------+-------------------------------+------------+------------+---------+------+------+--------+--------+--------------+
+| artix7_board_top           |                         (top) |      10012 |       9762 |       0 |  250 | 4363 |      2 |      0 |           32 |
+|   (artix7_board_top)       |                         (top) |         87 |         87 |       0 |    0 |  175 |      0 |      0 |            0 |
+|   u_rocc_dut               |            rocc_ascon_fhe_top |       9925 |       9675 |       0 |  250 | 4188 |      2 |      0 |           32 |
+|     (u_rocc_dut)           |            rocc_ascon_fhe_top |        750 |        750 |       0 |    0 |  535 |      2 |      0 |            0 |
+|     gen_ntt_bf[0].u_bf     |   solinas31_unified_butterfly |       1065 |       1032 |       0 |   33 |  429 |      0 |      0 |            4 |
+|       (gen_ntt_bf[0].u_bf) |   solinas31_unified_butterfly |        510 |        478 |       0 |   32 |  130 |      0 |      0 |            0 |
+|       u_mul                |     solinas31_reconfig_mul_40 |        546 |        545 |       0 |    1 |  299 |      0 |      0 |            4 |
+|       u_post_add           |          solinas31_mod_add_41 |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_post_sub           |          solinas31_mod_sub_42 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_pre_add            |          solinas31_mod_add_43 |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_pre_sub            |          solinas31_mod_sub_44 |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|     gen_ntt_bf[1].u_bf     | solinas31_unified_butterfly_0 |       1002 |        971 |       0 |   31 |  372 |      0 |      0 |            4 |
+|       (gen_ntt_bf[1].u_bf) | solinas31_unified_butterfly_0 |        502 |        471 |       0 |   31 |  124 |      0 |      0 |            0 |
+|       u_mul                |     solinas31_reconfig_mul_35 |        469 |        469 |       0 |    0 |  248 |      0 |      0 |            4 |
+|       u_post_add           |          solinas31_mod_add_36 |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_post_sub           |          solinas31_mod_sub_37 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_pre_add            |          solinas31_mod_add_38 |         43 |         43 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_pre_sub            |          solinas31_mod_sub_39 |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|     gen_ntt_bf[2].u_bf     | solinas31_unified_butterfly_1 |        972 |        941 |       0 |   31 |  372 |      0 |      0 |            4 |
+|       (gen_ntt_bf[2].u_bf) | solinas31_unified_butterfly_1 |        472 |        441 |       0 |   31 |  124 |      0 |      0 |            0 |
+|       u_mul                |     solinas31_reconfig_mul_30 |        469 |        469 |       0 |    0 |  248 |      0 |      0 |            4 |
+|       u_post_add           |          solinas31_mod_add_31 |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_post_sub           |          solinas31_mod_sub_32 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_pre_add            |          solinas31_mod_add_33 |         43 |         43 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_pre_sub            |          solinas31_mod_sub_34 |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|     gen_ntt_bf[3].u_bf     | solinas31_unified_butterfly_2 |       1003 |        972 |       0 |   31 |  372 |      0 |      0 |            4 |
+|       (gen_ntt_bf[3].u_bf) | solinas31_unified_butterfly_2 |        531 |        500 |       0 |   31 |  124 |      0 |      0 |            0 |
+|       u_mul                |     solinas31_reconfig_mul_25 |        441 |        441 |       0 |    0 |  248 |      0 |      0 |            4 |
+|       u_post_add           |          solinas31_mod_add_26 |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_post_sub           |          solinas31_mod_sub_27 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_pre_add            |          solinas31_mod_add_28 |         43 |         43 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_pre_sub            |          solinas31_mod_sub_29 |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|     gen_ntt_bf[4].u_bf     | solinas31_unified_butterfly_3 |        972 |        941 |       0 |   31 |  372 |      0 |      0 |            4 |
+|       (gen_ntt_bf[4].u_bf) | solinas31_unified_butterfly_3 |        505 |        474 |       0 |   31 |  124 |      0 |      0 |            0 |
+|       u_mul                |     solinas31_reconfig_mul_20 |        437 |        437 |       0 |    0 |  248 |      0 |      0 |            4 |
+|       u_post_add           |          solinas31_mod_add_21 |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_post_sub           |          solinas31_mod_sub_22 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_pre_add            |          solinas31_mod_add_23 |         42 |         42 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_pre_sub            |          solinas31_mod_sub_24 |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|     gen_ntt_bf[5].u_bf     | solinas31_unified_butterfly_4 |       1003 |        972 |       0 |   31 |  372 |      0 |      0 |            4 |
+|       (gen_ntt_bf[5].u_bf) | solinas31_unified_butterfly_4 |        534 |        503 |       0 |   31 |  124 |      0 |      0 |            0 |
+|       u_mul                |     solinas31_reconfig_mul_15 |        437 |        437 |       0 |    0 |  248 |      0 |      0 |            4 |
+|       u_post_add           |          solinas31_mod_add_16 |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_post_sub           |          solinas31_mod_sub_17 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_pre_add            |          solinas31_mod_add_18 |         43 |         43 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_pre_sub            |          solinas31_mod_sub_19 |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|     gen_ntt_bf[6].u_bf     | solinas31_unified_butterfly_5 |        982 |        951 |       0 |   31 |  372 |      0 |      0 |            4 |
+|       (gen_ntt_bf[6].u_bf) | solinas31_unified_butterfly_5 |        488 |        457 |       0 |   31 |  124 |      0 |      0 |            0 |
+|       u_mul                |     solinas31_reconfig_mul_10 |        466 |        466 |       0 |    0 |  248 |      0 |      0 |            4 |
+|       u_post_add           |          solinas31_mod_add_11 |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_post_sub           |          solinas31_mod_sub_12 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_pre_add            |          solinas31_mod_add_13 |         42 |         42 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_pre_sub            |          solinas31_mod_sub_14 |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|     gen_ntt_bf[7].u_bf     | solinas31_unified_butterfly_6 |       1184 |       1153 |       0 |   31 |  372 |      0 |      0 |            4 |
+|       (gen_ntt_bf[7].u_bf) | solinas31_unified_butterfly_6 |        701 |        670 |       0 |   31 |  124 |      0 |      0 |            0 |
+|       u_mul                |        solinas31_reconfig_mul |        465 |        465 |       0 |    0 |  248 |      0 |      0 |            4 |
+|       u_post_add           |             solinas31_mod_add |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_post_sub           |             solinas31_mod_sub |          0 |          0 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_pre_add            |           solinas31_mod_add_8 |         42 |         42 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       u_pre_sub            |           solinas31_mod_sub_9 |         30 |         30 |       0 |    0 |    0 |      0 |      0 |            0 |
+|     u_diff_alu             |  direct_extract_diffusion_alu |         84 |         84 |       0 |    0 |   65 |      0 |      0 |            0 |
+|     u_hom_trace            |            cbs_automorph_perm |        120 |        120 |       0 |    0 |   74 |      0 |      0 |            0 |
+|     u_mo_ext               |       mo_pbs_sample_extractor |        369 |        369 |       0 |    0 |  146 |      0 |      0 |            0 |
+|     u_row_reuse            |             cbs_row_reuse_tap |        127 |        127 |       0 |    0 |   65 |      0 |      0 |            0 |
+|     u_stoch_ms             |            stochastic_ms_unit |        439 |        439 |       0 |    0 |  270 |      0 |      0 |            0 |
+|       (u_stoch_ms)         |            stochastic_ms_unit |         35 |         35 |       0 |    0 |   14 |      0 |      0 |            0 |
+|       u_prng0              |             xoshiro128pp_prng |        226 |        226 |       0 |    0 |  128 |      0 |      0 |            0 |
+|       u_prng1              |           xoshiro128pp_prng_7 |        178 |        178 |       0 |    0 |  128 |      0 |      0 |            0 |
++----------------------------+-------------------------------+------------+------------+---------+------+------+--------+--------+--------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
